@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Clothes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card" aria-label="今日の服装提案カード">
+        <div class="hero-top">
+          <div>
+            <p class="meta-label">地域</p>
+            <p class="meta-value">神山</p>
+            <p class="meta-date">2026年4月8日（水）</p>
+          </div>
+          <div class="temp-summary">
+            <p class="temp-line">気温：<strong>18℃</strong></p>
+            <p class="temp-line" id="feelsLikeText">体感：14℃（-4℃）</p>
+          </div>
+        </div>
+
+        <div class="weather-focus">
+          <p class="weather-main">☁️ 今日の天気</p>
+          <p class="weather-sub">Cloudy</p>
+        </div>
+
+        <div class="decision-block">
+          <p class="decision-main">長袖＋羽織り</p>
+          <p class="decision-sub">風が強く、体感は気温より低めです</p>
+        </div>
+      </section>
+
+      <section class="more-section" aria-label="詳細モードへの導線">
+        <h2>もっと正確に服装を決める</h2>
+        <p>あなたの行動に合わせて、より正確に提案します</p>
+        <a href="#precision-mode" class="cta-btn">行動を入力する</a>
+      </section>
+
+      <section class="precision-mode" id="precision-mode" aria-label="精密モード">
+        <h2>精密モード（3タップ）</h2>
+        <form id="flowForm">
+          <fieldset>
+            <legend>STEP1：環境（複数選択OK）</legend>
+            <label><input type="checkbox" name="environment" value="bridge" />🌉 橋・風が強い</label>
+            <label><input type="checkbox" name="environment" value="shade" />🌳 日陰が多い</label>
+            <label><input type="checkbox" name="environment" value="sunny" />☀️ 日向が多い</label>
+            <label><input type="checkbox" name="environment" value="indoor" />🏢 室内が多い</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>STEP2：移動</legend>
+            <label><input type="radio" name="movement" value="walk" checked />🚶 徒歩多め</label>
+            <label><input type="radio" name="movement" value="bike" />🚲 自転車</label>
+            <label><input type="radio" name="movement" value="still" />🪑 ほぼ動かない</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>STEP3：一日の流れ（複数選択OK）</legend>
+            <label><input type="checkbox" name="timing" value="morning-cold" />🌅 朝寒い</label>
+            <label><input type="checkbox" name="timing" value="noon-hot" />🌞 昼暑い</label>
+            <label><input type="checkbox" name="timing" value="evening-cold" />🌆 夕方寒い</label>
+          </fieldset>
+
+          <button type="submit" class="cta-btn">提案を更新する</button>
+        </form>
+      </section>
+
+      <section class="result" aria-live="polite" aria-label="提案結果">
+        <h2>結果</h2>
+        <div class="strategy">
+          <h3>🧠 戦略</h3>
+          <p id="strategyText">調整前提 + 防風対策</p>
+        </div>
+
+        <div class="distribution">
+          <h3>📊 体感の分布</h3>
+          <div class="bar-row"><span>橋</span><div class="bar"><i id="bridgeBar"></i></div><strong id="bridgeTemp">12℃</strong></div>
+          <div class="bar-row"><span>外</span><div class="bar"><i id="outsideBar"></i></div><strong id="outsideTemp">15℃</strong></div>
+          <div class="bar-row"><span>室内</span><div class="bar"><i id="indoorBar"></i></div><strong id="indoorTemp">20℃</strong></div>
+        </div>
+
+        <div class="actions">
+          <h3>🧥 行動指針</h3>
+          <ul id="actionList">
+            <li>羽織りはマスト</li>
+            <li>脱ぎ着しやすい服</li>
+            <li>風を防げる素材</li>
+          </ul>
+        </div>
+
+        <div class="outfit-image">
+          <h3>🖼 服装イメージ</h3>
+          <p id="outfitText">長袖 + 軽アウター（脱げる構成）</p>
+          <div class="outfit-icons">👕 ➕ 🧥</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

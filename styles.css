@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1a2330;
+  --sub: #5c6a7b;
+  --primary: #2a6bff;
+  --accent: #dfe9ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  background: linear-gradient(180deg, #ecf2ff 0%, var(--bg) 40%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 18px;
+}
+
+.hero-card,
+.more-section,
+.precision-mode,
+.result {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(32, 63, 129, 0.08);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.meta-label { margin: 0; color: var(--sub); font-size: 0.8rem; }
+.meta-value { margin: 2px 0; font-size: 1.1rem; font-weight: 700; }
+.meta-date { margin: 0; color: var(--sub); font-size: 0.85rem; }
+
+.temp-summary { text-align: right; }
+.temp-line { margin: 4px 0; font-size: 1rem; }
+
+.weather-focus {
+  text-align: center;
+  padding: 18px 0 10px;
+}
+.weather-main {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0;
+  font-weight: 800;
+}
+.weather-sub { margin: 4px 0 0; color: var(--sub); }
+
+.decision-block {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--accent);
+}
+.decision-main {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+.decision-sub { margin: 6px 0 0; color: var(--sub); }
+
+h2 { margin-top: 0; }
+
+.cta-btn {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+fieldset {
+  margin: 0 0 12px;
+  border: 1px solid #d3def3;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+legend { font-weight: 700; padding: 0 6px; }
+label { display: flex; align-items: center; gap: 8px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bar {
+  background: #e8edfb;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5e8bff, #6ec8ff);
+}
+
+.outfit-icons {
+  font-size: 2rem;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 640px) {
+  .hero-top { flex-direction: column; }
+  .temp-summary { text-align: left; }
+}
